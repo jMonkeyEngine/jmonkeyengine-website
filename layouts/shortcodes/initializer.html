@@ -1,4 +1,9 @@
-{{ $base := .Page.Site.Params.initializerUrl | default "https://start.jmonkeyengine.org" }}
+{{ $useLegacy := true }}
+{{ if isset .Page.Site.Params "uselegacyinitializer" }}
+    {{ $useLegacy = .Page.Site.Params.useLegacyInitializer }}
+{{ end }}
+{{ if $useLegacy }}
+{{ $base := .Page.Site.Params.initializerUrl | default "https://start-legacy.jmonkeyengine.org/" }}
 <p>You can <a href="{{ $base }}" target="_blank" rel="noopener noreferrer">open the initializer separately</a> or configure your project below.</p>
 <iframe id="jme-initializer" title="jMonkeyEngine project initializer"
     src="{{ $base }}?embed=1" style="display:block;width:100%;border:0" ></iframe>
@@ -18,3 +23,13 @@
     });
 })();
 </script>
+{{ else }}
+{{ $base := partial "initializer-base-url.html" .Page }}
+<div class="initializer-embed">
+    <script src="{{ $base }}/embed.js" defer
+        onerror="document.getElementById('jme-initializer-unavailable').hidden = false"></script>
+</div>
+<p id="jme-initializer-unavailable" role="status" hidden>
+    The initializer could not load. <a href="{{ $base }}/" target="_blank" rel="noopener noreferrer">Open the initializer separately</a>.
+</p>
+{{ end }}

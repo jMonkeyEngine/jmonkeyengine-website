@@ -1,0 +1,117 @@
+{{ if .Page.Site.Params.exposeAgentSkill }}
+{{ if eq (.Get 0) "button" }}
+<button class="qsbtn" id="qsagentBtn" onclick="showSubPage('qsagent')">With Your Agent</button>
+{{ else }}
+{{ $base := partial "initializer-base-url.html" .Page }}
+<section class="qspage agent-starter" id="qsagent" aria-label="With Your Agent" data-initializer-base="{{ $base }}" hidden>
+  <p>The jMonkeyEngine skill helps coding agents create a project, choose platforms, and develop and test a game. Select your agent and how you want to install the skill.</p>
+  <div class="agent-starter__method">
+    <div class="agent-starter__selectors">
+      <label for="agent-starter-agent">Your agent
+        <span class="agent-starter__select">
+          <select id="agent-starter-agent">
+            <option value="codex" data-installer="codex">Codex</option>
+            <option value="claude-code">Claude Code</option>
+            <option value="github-copilot">GitHub Copilot</option>
+            <option value="gemini-cli" data-installer="gemini">Gemini CLI</option>
+            <option value="cursor">Cursor</option>
+            <option value="generic" data-installer="ask">Other agent</option>
+          </select>
+        </span>
+      </label>
+      <label for="agent-starter-installer">Installation method
+        <span class="agent-starter__select">
+          <select id="agent-starter-installer">
+            <option value="codex" data-agent="codex">Codex skill installer</option>
+            <option value="gemini" data-agent="gemini-cli" hidden disabled>Gemini CLI installer</option>
+            <option value="github">GitHub CLI</option>
+            <option value="skills">Skills CLI</option>
+            <option value="ask">Ask your agent</option>
+          </select>
+        </span>
+      </label>
+    </div>
+    <p id="agent-starter-instructions">Paste this request into Codex:</p>
+    <pre><code id="agent-starter-command">$skill-installer install https://github.com/jMonkeyEngine/jme-initializer/tree/master/skills/jmonkeyengine</code></pre>
+    <button type="button" class="agent-starter__copy" id="agent-starter-copy">Copy request</button>
+    <p class="agent-starter__status" id="agent-starter-status" role="status" aria-live="polite"></p>
+    <noscript>To choose another installer, enable JavaScript. You can also ask your agent to install the skill from the GitHub link below.</noscript>
+  </div>
+  <nav class="agent-starter__links" aria-label="Agent skill resources">
+    <a href="{{ $base }}/ai/jmonkeyengine/SKILL.md">Read skill</a>
+    <a href="{{ $base }}/ai/manifest.json">Release manifest</a>
+    <a href="https://github.com/jMonkeyEngine/jme-initializer/tree/master/skills/jmonkeyengine">View on GitHub</a>
+  </nav>
+</section>
+<script>
+(() => {
+    const agent = document.getElementById('agent-starter-agent');
+    const installer = document.getElementById('agent-starter-installer');
+    const instructions = document.getElementById('agent-starter-instructions');
+    const command = document.getElementById('agent-starter-command');
+    const copy = document.getElementById('agent-starter-copy');
+    const status = document.getElementById('agent-starter-status');
+    const base = document.getElementById('qsagent').dataset.initializerBase;
+    const ask = `Download the jMonkeyEngine skill ZIP below, extract it, and install it using your own skill discovery instructions. Keep the skill's references together and tell me when it is ready to use.
+
+${base}/ai/jmonkeyengine-skill.zip
+
+The initializer's release manifest is available here.
+${base}/ai/manifest.json`;
+    function update() {
+        const method = installer.value;
+        status.textContent = '';
+        if (method === 'codex') {
+            instructions.textContent = 'Paste this request into Codex:';
+            command.textContent = '$skill-installer install https://github.com/jMonkeyEngine/jme-initializer/tree/master/skills/jmonkeyengine';
+        } else if (method === 'gemini') {
+            instructions.textContent = 'Run in your project with Gemini CLI:';
+            command.textContent = 'gemini skills install https://github.com/jMonkeyEngine/jme-initializer.git --path skills/jmonkeyengine --scope workspace';
+        } else if (method === 'github') {
+            instructions.textContent = 'Run in your project with GitHub CLI 2.90 or newer:';
+            command.textContent = 'gh skill install jMonkeyEngine/jme-initializer jmonkeyengine --agent ' + agent.value;
+        } else if (method === 'skills') {
+            instructions.textContent = 'Run in your project with Node.js 22.20 or newer:';
+            command.textContent = 'npx skills add jMonkeyEngine/jme-initializer --skill jmonkeyengine --agent ' + agent.value;
+        } else {
+            instructions.textContent = 'Paste this request into your agent:';
+            command.textContent = ask;
+        }
+        copy.textContent = method === 'codex' || method === 'ask' ? 'Copy request' : 'Copy command';
+    }
+    function selectDefaultInstaller() {
+        for (const option of installer.options) {
+            const forDifferentAgent = option.dataset.agent && option.dataset.agent !== agent.value;
+            const unavailableForOtherAgent = agent.value === 'generic' && option.value !== 'ask';
+            option.hidden = option.disabled = Boolean(forDifferentAgent || unavailableForOtherAgent);
+        }
+        installer.value = agent.selectedOptions[0].dataset.installer || 'github';
+        update();
+    }
+    agent.addEventListener('change', selectDefaultInstaller);
+    installer.addEventListener('change', update);
+    copy.addEventListener('click', async () => {
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(command.textContent);
+            } else {
+                const field = document.createElement('textarea');
+                field.value = command.textContent;
+                field.style.position = 'fixed';
+                field.style.left = '-9999px';
+                document.body.appendChild(field);
+                field.select();
+                const copied = document.execCommand('copy');
+                field.remove();
+                if (!copied) throw new Error('Copy failed');
+            }
+            status.textContent = 'Copied!';
+        } catch (_) {
+            status.textContent = 'Select and copy the text above.';
+        }
+    });
+    selectDefaultInstaller();
+})();
+</script>
+{{ end }}
+{{ end }}

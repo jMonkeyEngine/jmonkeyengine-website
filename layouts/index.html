@@ -20,6 +20,13 @@
             <a href="https://github.com/jMonkeyEngine/jmonkeyengine" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
                 <i class="fab fa-github"></i> View on GitHub
             </a>
+            {{ if .Site.Params.exposeAgentSkill }}
+            <div class="hero-agent-action">
+                <a href="{{ "start/" | relURL }}#qsagent" class="btn btn-ghost">
+                    <i class="fa-solid fa-robot" aria-hidden="true"></i> Get Started with your Agent
+                </a>
+            </div>
+            {{ end }}
         </div>
         <div class="hero-tech">
             <span class="tech-tag">Java</span>

@@ -7,14 +7,14 @@ date: 2021-04-25T18:00:00+00:00
 ---
 
 <script>
-function showSubPage(id){
-    const subpages=document.querySelectorAll(".qspage");
-    subpages.forEach(sp=>sp.hidden=true);
+function showSubPage(id, behavior = "smooth"){
     const selectedSubPage=document.querySelector(".qspage#"+id);
     if (!selectedSubPage) {
         return;
     }
-    selectedSubPage.hidden=false;
+    document.querySelectorAll(".qspage").forEach(page => {
+        page.hidden = page !== selectedSubPage;
+    });
 
     const buttons=document.querySelectorAll("button.qsbtn");
     buttons.forEach(el=>el.classList.remove("highlightedCl"));
@@ -25,10 +25,18 @@ function showSubPage(id){
     }
 
     selectedSubPage.scrollIntoView({
-        behavior: "smooth",
+        behavior,
         block: "start"
     });
 }
+
+function openLinkedAgentPage() {
+    if (window.location.hash === "#qsagent") {
+        showSubPage("qsagent", "auto");
+    }
+}
+document.addEventListener("DOMContentLoaded", openLinkedAgentPage);
+window.addEventListener("hashchange", openLinkedAgentPage);
 </script>
 <div id="qsbuttons">
 jMonkeyEngine is not bound to any specific IDE or SDK and it can be used as any other java library.
@@ -36,7 +44,8 @@ jMonkeyEngine is not bound to any specific IDE or SDK and it can be used as any 
 There are several ways to start a project with jMonkeyEngine:
 <br><br>
 
-<button id="qsinitializerBtn" class="highlightedCl qsbtn" onclick="showSubPage('qsinitializer')">The Initializer</button> 
+<button id="qsinitializerBtn" class="highlightedCl qsbtn" onclick="showSubPage('qsinitializer')">With the Initializer</button>
+{{< agent-starter "button" >}}
 <button  class="qsbtn" id="qssdkBtn"  onclick="showSubPage('qssdk')">SDK & Editors</button>
 <button class="qsbtn"  id="qscustomBtn" onclick="showSubPage('qscustom')" >DIY</button>
 
@@ -72,6 +81,8 @@ You can use any compatible setup, including [Visual Studio Code](https://code.vi
 </div>
 
 
+
+{{< agent-starter >}}
 
 <div class="qspage" id="qscustom" hidden>
 

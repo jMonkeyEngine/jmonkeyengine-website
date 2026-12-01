@@ -396,6 +396,19 @@ nav li a.active {
   margin-bottom: 1.55rem;
   flex-wrap: wrap;
 }
+.hero-agent-action {
+  flex-basis: 100%;
+}
+.hero-agent-action .btn {
+  box-sizing: border-box;
+  min-width: min(100%, 16rem);
+  padding: 0.48rem 1.15rem;
+  font-size: 0.85rem;
+  white-space: normal;
+}
+.hero-agent-action .btn i {
+  color: #ffd000;
+}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1087,6 +1100,134 @@ nav li a.active {
 }
 .qspage--center {
   text-align: center;
+}
+.initializer-embed {
+  padding: 1.15rem clamp(0.35rem, 1.4vw, 1.2rem) 0.75rem;
+}
+.initializer-embed > iframe {
+  display: block;
+  background: transparent;
+  color-scheme: dark;
+}
+.agent-starter__method {
+  padding: 1.1rem 1.1rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+}
+.agent-starter__selectors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 1rem;
+}
+.agent-starter__selectors label {
+  display: grid;
+  gap: 0.4rem;
+  color: #a8a8a2;
+  font-weight: 700;
+}
+.agent-starter__select {
+  position: relative;
+}
+.agent-starter__select select {
+  appearance: none;
+  color-scheme: dark;
+  width: 100%;
+  min-height: 46px;
+  box-sizing: border-box;
+  padding: 0.7rem 2.5rem 0.7rem 1rem;
+  border: 1px solid #28282e;
+  border-radius: 999px;
+  background: #0b0b0d;
+  color: #f2f2ee;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.2s, background 0.2s;
+}
+.agent-starter__select::after {
+  content: "";
+  position: absolute;
+  right: 1.15rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid #ffd000;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.agent-starter__select select:hover {
+  border-color: rgba(255, 208, 0, 0.24);
+  background: #202026;
+}
+.agent-starter__select select:focus-visible {
+  outline: 2px solid #ffd000;
+  outline-offset: 2px;
+}
+@supports (appearance: base-select) {
+  .agent-starter__select::after {
+    display: none;
+  }
+  .agent-starter__select select,
+  .agent-starter__select select::picker(select) {
+    appearance: base-select;
+  }
+  .agent-starter__select select {
+    padding-right: 1rem;
+  }
+  .agent-starter__select select::picker-icon {
+    color: #ffd000;
+  }
+  .agent-starter__select select::picker(select) {
+    margin-top: 0.35rem;
+    padding: 0.35rem;
+    border: 1px solid #28282e;
+    border-radius: 12px;
+    background: #17171b;
+    color: #f2f2ee;
+  }
+  .agent-starter__select option {
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+  }
+  .agent-starter__select option:hover,
+  .agent-starter__select option:focus-visible {
+    background: #202026;
+  }
+  .agent-starter__select option:checked {
+    background: rgba(255, 208, 0, 0.11);
+    color: #ffd000;
+  }
+}
+.agent-starter__status:empty {
+  display: none;
+}
+.agent-starter__method pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.agent-starter__copy {
+  border: 1px solid rgba(255, 208, 0, 0.4);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  color: #ffd000;
+  background: rgba(255, 208, 0, 0.11);
+  cursor: pointer;
+}
+.agent-starter__copy:hover,
+.agent-starter__copy:focus-visible {
+  border-color: #ffd000;
+}
+.agent-starter__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.2rem;
+  justify-content: flex-end;
+  margin-top: 1.4rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #28282e;
+  font-size: 0.85rem;
 }
 .editor-card-grid {
   display: grid;
@@ -2619,7 +2760,7 @@ nav li a.active {
   .hero-actions {
     gap: 0.7rem;
   }
-  .hero-actions .btn {
+  .hero-actions > .btn {
     flex: 1 1 100%;
     justify-content: center;
     padding: 0.78rem 1rem;
@@ -5212,6 +5353,17 @@ section.game-page {
 }
 .library-copy-button {
   padding: 0.55rem 0;
+}
+.library-package-verification {
+  margin-top: 1rem;
+}
+.library-package-verification summary {
+  color: #a8a8a2;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.library-package-verification summary:hover {
+  color: #f2f2ee;
 }
 .library-install-artifacts {
   display: grid;

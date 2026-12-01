@@ -24,7 +24,10 @@ disableKinds = ["taxonomy", "term"]
   store=true
   libraryEnabled=true
   libraryApiBase="https://bknd01.jmonkeyengine.org"
-  initializerUrl="https://start.jmonkeyengine.org"
+  useLegacyInitializer=true
+  initializerUrl="https://start-legacy.jmonkeyengine.org/"
+  initializerBaseUrl="https://start.jmonkeyengine.org"
+  exposeAgentSkill=false
   libraryHiddenTopics=[
     "jmonkey",
     "jmonkeyengine",

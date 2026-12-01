@@ -1,0 +1,5 @@
+{{- $base := .Site.Params.initializerBaseUrl | default "https://start.jmonkeyengine.org" | strings.TrimSuffix "/" -}}
+{{- if not (hasPrefix $base "https://") -}}
+    {{- errorf "params.initializerBaseUrl must use HTTPS" -}}
+{{- end -}}
+{{- return $base -}}
