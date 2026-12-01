@@ -53,7 +53,7 @@ disableKinds = ["taxonomy", "term"]
 
 [params.community.exclusions]
   backers = []
-  contributors = ["Copilot", "dependabot[bot]", "jaime-jmebot"]
+  contributors = ["Copilot", "dependabot[bot]", "jaime-jmebot", "toaster0123"]
 
 [outputs]
   home = ["HTML"]
