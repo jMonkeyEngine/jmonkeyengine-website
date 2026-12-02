@@ -3,8 +3,7 @@
     "icon": "fas fa-layer-group",
     "title": "Unified GLES 3.0 pipeline",
     "desc": "Write against one stable GLES 3.0 backend, powered by modern Vulkan, Metal, or DirectX through ANGLE for better portability and testability; or use OpenGL directly from 3.2 up to 4.5.",
-    "tags": ["GLES 3.0", "ANGLE", "Vulkan/Metal/DX", "OpenGL 3.2–4.5"],
-    "status": "Coming soon"
+    "tags": ["GLES 3.0", "ANGLE", "Vulkan/Metal/DX", "OpenGL 3.2–4.5"]
   },
   {
     "icon": "fas fa-globe",

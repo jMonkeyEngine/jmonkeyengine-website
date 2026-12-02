@@ -1,5 +1,5 @@
 ---
-title: "jMonkeyEngine 3.10 beta is available"
+title: "jMonkeyEngine 3.10.0 stable is here"
 enabled: true
 build:
   render: never
@@ -7,6 +7,8 @@ build:
   publishResources: false
 ---
 
-jMonkeyEngine 3.10 is now in beta! This release rewrites the platform backends from the ground up, improves iOS support, adds better compatibility and DPI handling, refreshes input support, improves lighting and PBR behavior, fixes shader issues, improves glTF support, and much more. 
+jMonkeyEngine 3.10.0-stable is available! This release brings a common OpenGL ES 3 rendering baseline across platforms, SDL3 for desktop windows and input, a rebuilt iOS backend, and improved Android and Wayland support.
 
-Read the [3.10 beta forum thread](https://hub.jmonkeyengine.org/t/jme-3-10-0-beta3/49700) for install snippets and discussions.
+It also adds GraalVM Native Image support, improves lighting and shadows, and expands asset support with Draco-compressed glTF meshes and WebP textures.
+
+Read the [release announcement](https://hub.jmonkeyengine.org/t/jmonkeyengine-v3-10-0-stable-released/49731) for installation details, the full list of improvements, and discussion.
