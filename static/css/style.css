@@ -1110,6 +1110,7 @@ nav li a.active {
   color-scheme: dark;
 }
 .agent-starter__method {
+  margin-bottom: 4rem;
   padding: 1.1rem 1.1rem 1.4rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
@@ -1163,6 +1164,15 @@ nav li a.active {
 .agent-starter__select select:focus-visible {
   outline: 2px solid #ffd000;
   outline-offset: 2px;
+}
+.agent-starter__selectors.is-highlighted select {
+  border-color: #ffd000;
+  box-shadow: 0 0 0 1px #ffd000;
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-starter__select select {
+    transition: none;
+  }
 }
 @supports (appearance: base-select) {
   .agent-starter__select::after {

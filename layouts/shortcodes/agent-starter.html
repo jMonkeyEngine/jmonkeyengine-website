@@ -3,8 +3,9 @@
 <button class="qsbtn" id="qsagentBtn" onclick="showSubPage('qsagent')">With Your Agent</button>
 {{ else }}
 {{ $base := partial "initializer-base-url.html" .Page }}
-<section class="qspage agent-starter" id="qsagent" aria-label="With Your Agent" data-initializer-base="{{ $base }}" hidden>
-  <p>The jMonkeyEngine skill helps coding agents create a project, choose platforms, and develop and test a game. Select your agent and how you want to install the skill.</p>
+<section class="qspage agent-starter" id="qsagent" aria-label="With Your Agent" hidden>
+  <p>Install the jMonkeyEngine agent skill to help your coding agent build and test games and applications.<br>
+    Choose your agent or use the <a id="agent-starter-generic" href="#agent-starter-agent">generic installation</a>.</p>
   <div class="agent-starter__method">
     <div class="agent-starter__selectors">
       <label for="agent-starter-agent">Your agent
@@ -37,9 +38,9 @@
     <p class="agent-starter__status" id="agent-starter-status" role="status" aria-live="polite"></p>
     <noscript>To choose another installer, enable JavaScript. You can also ask your agent to install the skill from the GitHub link below.</noscript>
   </div>
+  <p>Once the skill is installed, tell your agent what you want to build and where you want it to run. Talk through the idea together, then choose a first feature to try.</p>
   <nav class="agent-starter__links" aria-label="Agent skill resources">
-    <a href="{{ $base }}/ai/jmonkeyengine/SKILL.md">Read skill</a>
-    <a href="{{ $base }}/ai/manifest.json">Release manifest</a>
+    <a href="https://github.com/jMonkeyEngine/jme-initializer/blob/master/skills/jmonkeyengine/SKILL.md">Read skill</a>
     <a href="https://github.com/jMonkeyEngine/jme-initializer/tree/master/skills/jmonkeyengine">View on GitHub</a>
   </nav>
 </section>
@@ -51,13 +52,8 @@
     const command = document.getElementById('agent-starter-command');
     const copy = document.getElementById('agent-starter-copy');
     const status = document.getElementById('agent-starter-status');
-    const base = document.getElementById('qsagent').dataset.initializerBase;
-    const ask = `Download the jMonkeyEngine skill ZIP below, extract it, and install it using your own skill discovery instructions. Keep the skill's references together and tell me when it is ready to use.
-
-${base}/ai/jmonkeyengine-skill.zip
-
-The initializer's release manifest is available here.
-${base}/ai/manifest.json`;
+    const skillZip = {{ printf "%s/skills/jmonkeyengine-skill.zip" $base }};
+    const ask = `Download ${skillZip} and install the enclosed jmonkeyengine folder in your skills directory with all its contents. Let me know when the skill is ready to use.`;
     function update() {
         const method = installer.value;
         status.textContent = '';
@@ -89,6 +85,17 @@ ${base}/ai/manifest.json`;
         update();
     }
     agent.addEventListener('change', selectDefaultInstaller);
+    const selectors = agent.closest('.agent-starter__selectors');
+    let highlightTimeout;
+    document.getElementById('agent-starter-generic').addEventListener('click', event => {
+        event.preventDefault();
+        agent.value = 'generic';
+        selectDefaultInstaller();
+        agent.focus();
+        selectors.classList.add('is-highlighted');
+        clearTimeout(highlightTimeout);
+        highlightTimeout = setTimeout(() => selectors.classList.remove('is-highlighted'), 700);
+    });
     installer.addEventListener('change', update);
     copy.addEventListener('click', async () => {
         try {
