@@ -22,8 +22,12 @@
             </a>
             {{ if .Site.Params.exposeAgentSkill }}
             <div class="hero-agent-action">
-                <a href="{{ "start/" | relURL }}#qsagent" class="btn btn-ghost">
-                    <i class="fa-solid fa-robot" aria-hidden="true"></i> Get Started with your Agent
+                <a href="{{ "start/" | relURL }}#qsagent" class="btn btn-ghost agent-skill-button">
+                    <i class="fa-solid fa-robot" aria-hidden="true"></i>
+                    <span>Get Started with your Agent</span>
+                    {{ if .Site.Params.agentSkillExperimental }}
+                    <span class="agent-skill-badge"><span>Experimental</span></span>
+                    {{ end }}
                 </a>
             </div>
             {{ end }}

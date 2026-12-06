@@ -7,36 +7,32 @@ date: 2021-04-25T18:00:00+00:00
 ---
 
 <script>
-function showSubPage(id, behavior = "smooth"){
-    const selectedSubPage=document.querySelector(".qspage#"+id);
-    if (!selectedSubPage) {
+function showSubPage(id) {
+    if (window.location.hash === "#" + id) {
+        openLinkedSubPage();
+    } else {
+        window.location.hash = id;
+    }
+}
+
+function openLinkedSubPage() {
+    const fragment = window.location.hash.slice(1);
+    const selectedSubPage = document.getElementById(fragment || "qsinitializer");
+    if (!selectedSubPage?.classList.contains("qspage")) {
         return;
     }
     document.querySelectorAll(".qspage").forEach(page => {
         page.hidden = page !== selectedSubPage;
     });
-
-    const buttons=document.querySelectorAll("button.qsbtn");
-    buttons.forEach(el=>el.classList.remove("highlightedCl"));
-    
-    const selectedBtn=document.querySelector("button#"+id+"Btn");
-    if (selectedBtn) {
-        selectedBtn.classList.add("highlightedCl");
-    }
-
-    selectedSubPage.scrollIntoView({
-        behavior,
-        block: "start"
+    document.querySelectorAll("#qsbuttons .qsbtn").forEach(button => {
+        button.classList.toggle("highlightedCl", button.id === selectedSubPage.id + "Btn");
     });
-}
-
-function openLinkedAgentPage() {
-    if (window.location.hash === "#qsagent") {
-        showSubPage("qsagent", "auto");
+    if (fragment) {
+        selectedSubPage.scrollIntoView({ block: "start" });
     }
 }
-document.addEventListener("DOMContentLoaded", openLinkedAgentPage);
-window.addEventListener("hashchange", openLinkedAgentPage);
+document.addEventListener("DOMContentLoaded", openLinkedSubPage);
+window.addEventListener("hashchange", openLinkedSubPage);
 </script>
 <div id="qsbuttons">
 jMonkeyEngine is not bound to any specific IDE or SDK and it can be used as any other java library.

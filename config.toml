@@ -27,7 +27,8 @@ disableKinds = ["taxonomy", "term"]
   useLegacyInitializer=false
   initializerUrl="https://start-legacy.jmonkeyengine.org/"
   initializerBaseUrl="https://start.jmonkeyengine.org"
-  exposeAgentSkill=false
+  exposeAgentSkill=true
+  agentSkillExperimental=true
   libraryHiddenTopics=[
     "jmonkey",
     "jmonkeyengine",

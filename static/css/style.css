@@ -401,9 +401,12 @@ nav li a.active {
 }
 .hero-agent-action .btn {
   box-sizing: border-box;
-  min-width: min(100%, 16rem);
+  min-width: min(100%, 17.25rem);
+  min-height: 2.625rem;
+  max-width: 100%;
   padding: 0.48rem 1.15rem;
   font-size: 0.85rem;
+  line-height: 1.25;
   white-space: normal;
 }
 .hero-agent-action .btn i {
@@ -1069,8 +1072,9 @@ nav li a.active {
   font-weight: 800;
   cursor: pointer;
   transition: all 0.2s ease;
-  width: 190px;
-  min-width: 190px;
+  width: 200px;
+  min-width: 200px;
+  min-height: 3rem;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -1109,8 +1113,11 @@ nav li a.active {
   background: transparent;
   color-scheme: dark;
 }
+.article-body .agent-starter > p {
+  margin: 0;
+}
 .agent-starter__method {
-  margin-bottom: 4rem;
+  margin: 1.25rem 0;
   padding: 1.1rem 1.1rem 1.4rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
@@ -3054,6 +3061,30 @@ article .content * {
 .hero-showcase-link,
 .stat-action {
   border-radius: 999px;
+}
+.agent-skill-button {
+  position: relative;
+}
+.agent-skill-badge {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.agent-skill-badge > span {
+  position: absolute;
+  top: 0.95rem;
+  right: 2rem;
+  width: 6rem;
+  transform: translate(50%, -50%) rotate(20deg);
+  color: #0b0b0d;
+  background: #ffd000;
+  padding: 0.12rem 0;
+  text-align: center;
+  font-size: 0.55rem;
+  font-weight: 800;
+  line-height: 1;
 }
 #showcase {
   padding: 5rem 0;

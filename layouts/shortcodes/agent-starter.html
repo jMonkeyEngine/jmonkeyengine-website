@@ -1,6 +1,11 @@
 {{ if .Page.Site.Params.exposeAgentSkill }}
 {{ if eq (.Get 0) "button" }}
-<button class="qsbtn" id="qsagentBtn" onclick="showSubPage('qsagent')">With Your Agent</button>
+<button class="qsbtn agent-skill-button" id="qsagentBtn" onclick="showSubPage('qsagent')">
+  <span>With Your Agent</span>
+  {{ if .Page.Site.Params.agentSkillExperimental }}
+  <span class="agent-skill-badge"><span>Experimental</span></span>
+  {{ end }}
+</button>
 {{ else }}
 {{ $base := partial "initializer-base-url.html" .Page }}
 <section class="qspage agent-starter" id="qsagent" aria-label="With Your Agent" hidden>
@@ -11,34 +16,34 @@
       <label for="agent-starter-agent">Your agent
         <span class="agent-starter__select">
           <select id="agent-starter-agent">
+            <option value="generic" data-installer="ask">Generic Agent</option>
             <option value="codex" data-installer="codex">Codex</option>
             <option value="claude-code">Claude Code</option>
             <option value="github-copilot">GitHub Copilot</option>
             <option value="gemini-cli" data-installer="gemini">Gemini CLI</option>
             <option value="cursor">Cursor</option>
-            <option value="generic" data-installer="ask">Other agent</option>
           </select>
         </span>
       </label>
       <label for="agent-starter-installer">Installation method
         <span class="agent-starter__select">
           <select id="agent-starter-installer">
-            <option value="codex" data-agent="codex">Codex skill installer</option>
-            <option value="gemini" data-agent="gemini-cli" hidden disabled>Gemini CLI installer</option>
-            <option value="github">GitHub CLI</option>
-            <option value="skills">Skills CLI</option>
             <option value="ask">Ask your agent</option>
+            <option value="codex" data-agent="codex" hidden disabled>Codex skill installer</option>
+            <option value="gemini" data-agent="gemini-cli" hidden disabled>Gemini CLI installer</option>
+            <option value="github" hidden disabled>GitHub CLI</option>
+            <option value="skills" hidden disabled>Skills CLI</option>
           </select>
         </span>
       </label>
     </div>
-    <p id="agent-starter-instructions">Paste this request into Codex:</p>
-    <pre><code id="agent-starter-command">$skill-installer install https://github.com/jMonkeyEngine/jme-initializer/tree/master/skills/jmonkeyengine</code></pre>
+    <p id="agent-starter-instructions">Paste this request into your agent:</p>
+    <pre><code id="agent-starter-command">Please install the jMonkeyEngine skill from {{ $base }}/skills/jmonkeyengine-skill.zip using your built-in skill installer if available. Otherwise, follow your usual process for installing skills. Once installed, verify that you can use the skill.</code></pre>
     <button type="button" class="agent-starter__copy" id="agent-starter-copy">Copy request</button>
     <p class="agent-starter__status" id="agent-starter-status" role="status" aria-live="polite"></p>
-    <noscript>To choose another installer, enable JavaScript. You can also ask your agent to install the skill from the GitHub link below.</noscript>
+    <noscript>To choose another installer, enable JavaScript.</noscript>
   </div>
-  <p>Once the skill is installed, tell your agent what you want to build and where you want it to run. Talk through the idea together, then choose a first feature to try.</p>
+  <p>Once the skill is installed, ask your agent to use it and tell it what you want to build.</p>
   <nav class="agent-starter__links" aria-label="Agent skill resources">
     <a href="https://github.com/jMonkeyEngine/jme-initializer/blob/master/skills/jmonkeyengine/SKILL.md">Read skill</a>
     <a href="https://github.com/jMonkeyEngine/jme-initializer/tree/master/skills/jmonkeyengine">View on GitHub</a>
@@ -52,8 +57,7 @@
     const command = document.getElementById('agent-starter-command');
     const copy = document.getElementById('agent-starter-copy');
     const status = document.getElementById('agent-starter-status');
-    const skillZip = {{ printf "%s/skills/jmonkeyengine-skill.zip" $base }};
-    const ask = `Download ${skillZip} and install the enclosed jmonkeyengine folder in your skills directory with all its contents. Let me know when the skill is ready to use.`;
+    const ask = command.textContent;
     function update() {
         const method = installer.value;
         status.textContent = '';

@@ -54,3 +54,30 @@
 .stat-action {
     border-radius: 999px;
 }
+
+.agent-skill-button {
+    position: relative;
+}
+
+.agent-skill-badge {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.agent-skill-badge > span {
+    position: absolute;
+    top: 0.95rem;
+    right: 2rem;
+    width: 6rem;
+    transform: translate(50%, -50%) rotate(20deg);
+    color: @bg-primary;
+    background: @accent;
+    padding: 0.12rem 0;
+    text-align: center;
+    font-size: 0.55rem;
+    font-weight: 800;
+    line-height: 1;
+}
