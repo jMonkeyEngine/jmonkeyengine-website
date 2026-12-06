@@ -13,6 +13,10 @@
     -webkit-mask-image: linear-gradient(to bottom, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.86) 62%, rgba(255,255,255,0.18) 92%, transparent 100%);
     contain: strict;
   }
+  #matrix-canvas.has-webgl-overlay {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
 </style>
 <script>
 (function() {
@@ -26,6 +30,7 @@
   let dpr = 1;
   let lastTs = 0;
   let mashupLoaded = false;
+  const overlays = new Set();
   const pointer = { x: 0, y: 0, active: 0, target: 0 };
   const baseReveal = { x: 0.68, y: 0.48, inner: 210, outer: 430 };
   const pointerReveal = { inner: 150, outer: 265 };
@@ -78,17 +83,39 @@
   }
 
   function program(vs, fs) {
-    const p = gl.createProgram();
-    gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
-    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
-    gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
-      const log = gl.getProgramInfoLog(p);
-      gl.deleteProgram(p);
-      throw new Error(log);
+    const vertex = compile(gl.VERTEX_SHADER, vs);
+    let fragment;
+    try {
+      fragment = compile(gl.FRAGMENT_SHADER, fs);
+      const p = gl.createProgram();
+      gl.attachShader(p, vertex);
+      gl.attachShader(p, fragment);
+      gl.linkProgram(p);
+      gl.detachShader(p, vertex);
+      gl.detachShader(p, fragment);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+        const log = gl.getProgramInfoLog(p);
+        gl.deleteProgram(p);
+        throw new Error(log);
+      }
+      return p;
+    } finally {
+      gl.deleteShader(vertex);
+      if (fragment) gl.deleteShader(fragment);
     }
-    return p;
   }
+
+  // When an overlay needs the full canvas, fade only the underlying passes.
+  const baseFade = `
+    uniform bool u_fadeBase;
+    float baseOpacity(float y) {
+      if (!u_fadeBase) return 1.0;
+      return 0.98
+        - 0.12 * clamp(y / 0.62, 0.0, 1.0)
+        - 0.68 * clamp((y - 0.62) / 0.30, 0.0, 1.0)
+        - 0.18 * clamp((y - 0.92) / 0.08, 0.0, 1.0);
+    }
+  `;
 
   const quadProgram = program(`#version 300 es
     precision highp float;
@@ -110,6 +137,7 @@
     uniform float u_pointerActive;
     uniform float u_time;
     uniform float u_dpr;
+    ${baseFade}
 
     float circleMask(vec2 p, vec2 c, float innerR, float outerR) {
       float d = distance(p, c);
@@ -136,7 +164,7 @@
       float leftFade = smoothstep(0.08, 0.34, v_uv.x);
       float bottomFade = 1.0 - smoothstep(0.94, 1.0, v_uv.y);
       float topFade = smoothstep(0.0, 0.045, v_uv.y);
-      float alpha = reveal * leftFade * bottomFade * topFade;
+      float alpha = reveal * leftFade * bottomFade * topFade * baseOpacity(frag.y / u_resolution.y);
 
       vec3 graded = img.rgb * vec3(1.22, 1.18, 1.08) + vec3(0.055, 0.045, 0.015);
       graded = mix(graded, vec3(1.0, 0.88, 0.26), 0.035 * reveal);
@@ -154,12 +182,13 @@
     uniform float u_dpr;
     out vec2 v_uv;
     out float v_alpha;
+    ${baseFade}
     void main() {
       vec2 pixel = a_pos + a_corner * a_size;
       vec2 clip = vec2((pixel.x / u_resolution.x) * 2.0 - 1.0, 1.0 - (pixel.y / u_resolution.y) * 2.0);
       gl_Position = vec4(clip, 0.0, 1.0);
       v_uv = a_corner + 0.5;
-      v_alpha = a_alpha;
+      v_alpha = a_alpha * baseOpacity(pixel.y / u_resolution.y);
     }
   `, `#version 300 es
     precision highp float;
@@ -181,11 +210,13 @@
     pointerActive: gl.getUniformLocation(quadProgram, 'u_pointerActive'),
     time: gl.getUniformLocation(quadProgram, 'u_time'),
     dpr: gl.getUniformLocation(quadProgram, 'u_dpr'),
+    fadeBase: gl.getUniformLocation(quadProgram, 'u_fadeBase'),
     mashup: gl.getUniformLocation(quadProgram, 'u_mashup')
   };
   const bananaUniforms = {
     resolution: gl.getUniformLocation(bananaProgram, 'u_resolution'),
     dpr: gl.getUniformLocation(bananaProgram, 'u_dpr'),
+    fadeBase: gl.getUniformLocation(bananaProgram, 'u_fadeBase'),
     banana: gl.getUniformLocation(bananaProgram, 'u_banana')
   };
 
@@ -387,6 +418,14 @@
     hero.addEventListener('focusout', clearPointer);
   }
 
+  function setOverlayComposition(enabled) {
+    canvas.classList.toggle('has-webgl-overlay', enabled);
+    gl.useProgram(quadProgram);
+    gl.uniform1i(quadUniforms.fadeBase, enabled);
+    gl.useProgram(bananaProgram);
+    gl.uniform1i(bananaUniforms.fadeBase, enabled);
+  }
+
   function render(ts) {
     const seconds = ts * 0.001;
     const dt = lastTs ? Math.min(0.05, (ts - lastTs) * 0.001) : 0.016;
@@ -462,6 +501,10 @@
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, pointCount);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
+    if (overlays.size > 0) {
+      for (const overlay of overlays) overlay.render(width, height, dpr, seconds, dt);
+    }
+
     window.__heroWebGLInfo.frame = {
       width,
       height,
@@ -481,6 +524,17 @@
     bindEvents();
     window.addEventListener('DOMContentLoaded', () => { attachToHero(); bindEvents(); resize(); });
     window.addEventListener('resize', resize);
+    canvas.addWebGLOverlay = createOverlay => {
+      const overlay = createOverlay(gl, program);
+      overlays.add(overlay);
+      if (overlays.size === 1) setOverlayComposition(true);
+      return () => {
+        if (overlays.delete(overlay)) {
+          overlay.dispose();
+          if (overlays.size === 0) setOverlayComposition(false);
+        }
+      };
+    };
     requestAnimationFrame(render);
   } catch (error) {
     console.error('Hero WebGL2 shader canvas failed', error);

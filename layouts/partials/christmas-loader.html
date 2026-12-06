@@ -1,0 +1,17 @@
+{{- $mode := .Site.Params.christmasEffects | default "off" -}}
+{{- if .IsHome -}}
+  {{- $forum := resources.Get "js/christmas-forum.js" | resources.ExecuteAsTemplate "js/christmas/Christmas.js" $mode -}}
+  {{- $forum.Publish -}}
+{{- end -}}
+{{- if in (slice "on" "auto") $mode -}}
+{{- $module := resources.Get "js/christmas.js" | fingerprint -}}
+{{- $style := resources.Get "css/christmas.css" | fingerprint -}}
+{{- $hat := resources.Get "js/christmas/hats/hat1.png" | fingerprint -}}
+<script type="module">
+  {{ (resources.Get "js/christmas-season.js").Content | safeJS }}
+  runChristmasSeason({{ $mode }}, async () => {
+    const { mountChristmasEffects } = await import({{ $module.RelPermalink }});
+    return () => mountChristmasEffects({{ $style.RelPermalink }}, {{ $hat.RelPermalink }});
+  });
+</script>
+{{- end }}

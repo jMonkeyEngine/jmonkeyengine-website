@@ -1,0 +1,99 @@
+(() => {
+    function avatarHue(avatar, attributes) {
+        let seed = '';
+        for (const { type, value, transform } of attributes) {
+            if (type === 'attribute' && !avatar.hasAttribute(value)) continue;
+            seed = type === 'attribute' ? avatar.getAttribute(value) : avatar.textContent;
+            if (transform) seed = transform(seed);
+            break;
+        }
+
+        let hash = 0;
+        for (let i = 0; i < seed.length; i++) {
+            hash = (Math.imul(hash, 31) + seed.charCodeAt(i)) | 0;
+        }
+        return (hash * 16807 % 2147483647) / 2147483647;
+    }
+
+    window.Christmas.mountHats = function (image, attributes = [], exclusions = []) {
+        const hats = new Map();
+        const positionedParents = new Map();
+        const excluded = exclusions.join(',');
+        let scheduled = 0;
+
+        function removeHat(avatar) {
+            const { hat, parent } = hats.get(avatar);
+            hats.delete(avatar);
+            hat.remove();
+            if (positionedParents.has(parent) && !parent.querySelector(':scope > .jme-christmas-hat')) {
+                const { position, priority } = positionedParents.get(parent);
+                if (parent.style.position === 'relative') parent.style.setProperty('position', position, priority);
+                positionedParents.delete(parent);
+            }
+        }
+
+        function positionHat(avatar) {
+            const parent = avatar.parentElement;
+            const bounds = avatar.getBoundingClientRect();
+            if (!bounds.width || !bounds.height) {
+                if (hats.has(avatar)) removeHat(avatar);
+                return;
+            }
+            if (!hats.has(avatar)) {
+                if (getComputedStyle(parent).position === 'static') {
+                    positionedParents.set(parent, {
+                        position: parent.style.position,
+                        priority: parent.style.getPropertyPriority('position')
+                    });
+                    parent.style.position = 'relative';
+                }
+                const hat = document.createElement('img');
+                hat.className = 'jme-christmas-hat';
+                hat.alt = '';
+                hat.setAttribute('aria-hidden', 'true');
+                hat.decoding = 'async';
+                hat.src = image;
+                hat.style.cssText = 'display:block;position:absolute;pointer-events:none;z-index:2;max-width:none;height:auto';
+                parent.append(hat);
+                hats.set(avatar, { hat, parent });
+            }
+
+            const { hat } = hats.get(avatar);
+            const parentBounds = parent.getBoundingClientRect();
+            const size = Math.min(124, bounds.width * 1.15);
+            const x = bounds.left - parentBounds.left - parent.clientLeft + parent.scrollLeft;
+            const y = bounds.top - parentBounds.top - parent.clientTop + parent.scrollTop;
+            hat.style.width = `${size}px`;
+            hat.style.left = `${x - size * 0.22}px`;
+            hat.style.top = `${y - size * 0.57}px`;
+            hat.style.filter = `hue-rotate(${avatarHue(avatar, attributes)}turn)`;
+        }
+
+        function update() {
+            scheduled = 0;
+            const avatars = new Set(Array.from(document.querySelectorAll('img.avatar'))
+                .filter(avatar => !excluded || !avatar.matches(excluded)));
+            for (const [avatar, { parent }] of hats) {
+                if (!avatars.has(avatar) || avatar.parentElement !== parent) removeHat(avatar);
+            }
+            for (const avatar of avatars) positionHat(avatar);
+        }
+
+        function scheduleUpdate() {
+            if (!scheduled) scheduled = requestAnimationFrame(update);
+        }
+
+        // Discourse replaces avatars as the user navigates or loads more posts.
+        const observer = new MutationObserver(scheduleUpdate);
+        observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+        window.addEventListener('resize', scheduleUpdate);
+        update();
+
+        return () => {
+            observer.disconnect();
+            window.removeEventListener('resize', scheduleUpdate);
+            cancelAnimationFrame(scheduled);
+            for (const avatar of hats.keys()) removeHat(avatar);
+        };
+    };
+})();

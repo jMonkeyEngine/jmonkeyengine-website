@@ -29,6 +29,8 @@ disableKinds = ["taxonomy", "term"]
   initializerBaseUrl="https://start.jmonkeyengine.org"
   exposeAgentSkill=true
   agentSkillExperimental=true
+  # off, on, or auto (December 1 through January 6 in the visitor's time zone).
+  christmasEffects="auto"
   libraryHiddenTopics=[
     "jmonkey",
     "jmonkeyengine",

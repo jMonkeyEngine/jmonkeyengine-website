@@ -44,6 +44,14 @@
     <noscript>To choose another installer, enable JavaScript.</noscript>
   </div>
   <p>Once the skill is installed, ask your agent to use it and tell it what you want to build.</p>
+  {{ if .Page.Site.Params.agentSkillExperimental }}
+  <aside class="agent-starter__notice" aria-labelledby="agent-skill-notice-title">
+    <h3 id="agent-skill-notice-title">This agent skill is experimental</h3>
+    <p>We're still working on this skill, so you can expect it to change often.</p>
+    <p><strong>Check for updates.</strong> Every now and then, ask your agent to check for a new version and install it if one is available.</p>
+    <p><strong>Let us know how it goes.</strong> Found something confusing, or did your agent get stuck? Share your experience in the <a href="https://hub.jmonkeyengine.org/t/introducing-jmonkeyengine-v3-10-agent-skill/49732">forum thread</a>. We'd love to hear what worked well, too.</p>
+  </aside>
+  {{ end }}
   <nav class="agent-starter__links" aria-label="Agent skill resources">
     <a href="https://github.com/jMonkeyEngine/jme-initializer/blob/master/skills/jmonkeyengine/SKILL.md">Read skill</a>
     <a href="https://github.com/jMonkeyEngine/jme-initializer/tree/master/skills/jmonkeyengine">View on GitHub</a>
