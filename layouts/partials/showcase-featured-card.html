@@ -7,7 +7,7 @@
 <a href="{{ $p.RelPermalink }}" class="showcase-featured-card" aria-label="Featured showcase project: {{ $p.Title }}">
     <div class="showcase-featured-card__media">
         {{ if $cover }}
-        <img src="{{ $cover }}" alt="{{ $p.Title }} screenshot" loading="eager">
+        <img src="{{ $cover }}" alt="" loading="eager">
         {{ else }}
         <div class="showcase-featured-card__placeholder"><i class="fas fa-gamepad"></i></div>
         {{ end }}

@@ -1,4 +1,4 @@
-{{- $items := .items | default . | default (slice) -}}
+{{- $items := .items | default (slice) -}}
 {{- $cover := "" -}}
 {{- with .page -}}
     {{- with .Params.cover_image -}}{{- $cover = . -}}{{- end -}}
@@ -7,5 +7,8 @@
     {{- if and (not $cover) (not (partial "showcase-is-video.html" .)) -}}
         {{- $cover = . -}}
     {{- end -}}
+{{- end -}}
+{{- if and (not $cover) (in (slice "showcase" "showcase-tools") .page.Section) -}}
+    {{- $cover = "/images/showcase-fallback.jpg" -}}
 {{- end -}}
 {{- return $cover -}}
