@@ -3,22 +3,26 @@
         let seed = '';
         for (const { type, value, transform } of attributes) {
             if (type === 'attribute' && !avatar.hasAttribute(value)) continue;
-            seed = type === 'attribute' ? avatar.getAttribute(value) : avatar.textContent;
+            if (type !== 'attribute' && type !== 'text') continue;
+            seed = type === 'attribute' ? avatar.getAttribute(value) : avatar.innerText;
             if (transform) seed = transform(seed);
             break;
         }
 
+        seed = (seed || '').trim();
+        if (!seed) return 0;
         let hash = 0;
         for (let i = 0; i < seed.length; i++) {
             hash = (Math.imul(hash, 31) + seed.charCodeAt(i)) | 0;
         }
-        return (hash * 16807 % 2147483647) / 2147483647;
+        return ((hash % 2147483647) * 16807 % 2147483647 - 1) / 2147483646;
     }
 
-    window.Christmas.mountHats = function (image, attributes = [], exclusions = []) {
+    window.Christmas.mountHats = function (image, selectors = ['img.avatar'], attributes = [], exclusions = []) {
         const hats = new Map();
         const positionedParents = new Map();
-        const excluded = exclusions.join(',');
+        const included = selectors.join(',');
+        const excluded = (exclusions || []).join(',');
         let scheduled = 0;
 
         function removeHat(avatar) {
@@ -71,8 +75,8 @@
 
         function update() {
             scheduled = 0;
-            const avatars = new Set(Array.from(document.querySelectorAll('img.avatar'))
-                .filter(avatar => !excluded || !avatar.matches(excluded)));
+            const avatars = new Set(Array.from(included ? document.querySelectorAll(included) : [])
+                .filter(avatar => !avatar.classList.contains('jme-christmas-hat') && (!excluded || !avatar.matches(excluded))));
             for (const [avatar, { parent }] of hats) {
                 if (!avatars.has(avatar) || avatar.parentElement !== parent) removeHat(avatar);
             }
@@ -85,7 +89,13 @@
 
         // Discourse replaces avatars as the user navigates or loads more posts.
         const observer = new MutationObserver(scheduleUpdate);
-        observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+        const seedAttributes = attributes.filter(rule => rule.type === 'attribute').map(rule => rule.value);
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributeFilter: ['src', 'class', 'id', ...seedAttributes].filter(name => name !== 'style')
+        });
         window.addEventListener('resize', scheduleUpdate);
         update();
 
