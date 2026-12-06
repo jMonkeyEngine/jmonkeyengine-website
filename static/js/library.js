@@ -896,6 +896,7 @@
 
   async function loadModules() {
     const requestNumber = ++state.requestNumber;
+    renderCategories();
     showStatus("Loading modules…", false);
     const params = new URLSearchParams({
       page: String(state.page), size: String(state.size), q: state.query,
@@ -1027,50 +1028,41 @@
     return row;
   }
 
+  function categoryIsActive(topic) {
+    return (state.selectedTag || state.query).toLowerCase() === topic.toLowerCase();
+  }
+
+  function selectCategory(topic) {
+    state.query = topic && !categoryIsActive(topic) ? topic : "";
+    state.selectedTag = "";
+    elements.search.value = state.query;
+    state.page = 0;
+    syncCatalogUrl("push");
+    loadModules();
+  }
+
   function tagButton(topic) {
-    const result = button(topic, "library-tag library-tag--button", () => {
-      state.selectedTag = state.selectedTag.toLowerCase() === String(topic).toLowerCase() ? "" : topic;
-      state.page = 0;
-      syncCatalogUrl("push");
-      renderCategories();
-      loadModules();
-    });
-    if (state.selectedTag.toLowerCase() === String(topic).toLowerCase()) {
-      result.classList.add("library-tag--active");
-      result.setAttribute("aria-pressed", "true");
-    } else {
-      result.setAttribute("aria-pressed", "false");
-    }
+    const result = button(topic, "library-tag library-tag--button", () => selectCategory(topic));
+    const active = categoryIsActive(topic);
+    result.classList.toggle("library-tag--active", active);
+    result.setAttribute("aria-pressed", String(active));
     return result;
   }
 
   function renderCategories() {
     elements.categories.replaceChildren();
-    if (state.selectedTag) {
-      const clear = button("All", "library-category library-category--clear", () => {
-        state.selectedTag = "";
-        state.page = 0;
-        syncCatalogUrl("push");
-        renderCategories();
-        loadModules();
-      });
+    const visibleTags = visibleCategoryTags();
+    if (state.selectedTag || visibleTags.some(tag => categoryIsActive(tag.name))) {
+      const clear = button("All", "library-category library-category--clear", () => selectCategory(""));
       elements.categories.append(clear);
     }
-    const visibleTags = visibleCategoryTags();
     const counts = visibleTags.map((tag) => Math.max(1, Number(tag.count) || 1));
     const minimumCount = counts.length ? Math.min(...counts) : 1;
     const maximumCount = counts.length ? Math.max(...counts) : 1;
     visibleTags
       .forEach((tag, index) => {
         const count = Math.max(0, Number(tag.count) || 0);
-        const chip = button(String(tag.name), "library-category", () => {
-          state.selectedTag = state.selectedTag.toLowerCase() === String(tag.name).toLowerCase()
-            ? "" : String(tag.name);
-          state.page = 0;
-          syncCatalogUrl("push");
-          renderCategories();
-          loadModules();
-        });
+        const chip = button(tag.name, "library-category", () => selectCategory(tag.name));
         const logarithmicRange = Math.log(maximumCount) - Math.log(minimumCount);
         const prominence = logarithmicRange > 0
           ? (Math.log(Math.max(1, count)) - Math.log(minimumCount)) / logarithmicRange
@@ -1078,9 +1070,9 @@
         const distance = visibleTags.length > 1 ? index / (visibleTags.length - 1) : 0;
         chip.style.setProperty("--category-prominence", prominence.toFixed(3));
         chip.style.setProperty("--category-distance", distance.toFixed(3));
-        chip.title = `${count} module${count === 1 ? "" : "s"}`;
-        chip.setAttribute("aria-label", `${tag.name}: ${count} module${count === 1 ? "" : "s"}`);
-        if (state.selectedTag.toLowerCase() === String(tag.name).toLowerCase()) {
+        chip.title = `${count} tagged module${count === 1 ? "" : "s"}`;
+        chip.setAttribute("aria-label", `${tag.name}: ${count} tagged module${count === 1 ? "" : "s"}`);
+        if (categoryIsActive(tag.name)) {
           chip.classList.add("library-category--active");
           chip.setAttribute("aria-pressed", "true");
         } else {
@@ -2379,7 +2371,6 @@
       return;
     }
     restoreCatalogStateFromUrl();
-    renderCategories();
     loadModules();
   });
 

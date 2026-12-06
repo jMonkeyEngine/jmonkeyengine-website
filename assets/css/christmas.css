@@ -12,16 +12,16 @@
     pointer-events: none;
 }
 
+/* Frost belongs on content panels. Toolbars, navigation and buttons stay clear. */
 .christmas-effects :where(
-    .hero-actions .btn, .hero-showcase-copy, .stat-action, #qsbuttons, .qsbtn,
     .qspage, .agent-starter__method, .agent-starter__notice, .page-hero__panel,
-    .community-card, .community-announcement__step, .community-shop-announcement__cta,
+    .community-card,
     .feature-card, .news-card, .contribute-card, .cta-box, .showcase-featured-card,
     .game-card, .tool-card, .link-card, .editor-card, .content-card, .not-found-card,
     .special-support-note, .donate-card, .donate-fund, .contact-panel,
-    .library-toolbar, .library-card, .library-dialog-card
+    .library-card, .library-dialog-card
 ) {
-    /* Existing positioned panels (including the floating showcase link) keep their anchors. */
+    /* Preserve panels that already define their positioning. */
     :where(&) { position: relative; }
 
     &::after {
@@ -37,19 +37,14 @@
         box-shadow: inset 0 1px 2px rgba(238, 248, 255, 0.84), inset 0 -1px 3px rgba(165, 205, 239, 0.42);
         mask-image:
             linear-gradient(to bottom, #000, #0009 2px, transparent 9px, transparent calc(100% - 5px), #0009),
-            radial-gradient(ellipse var(--frost-width, 110px) var(--frost-height, 64px) at 100% 0%, #000 4%, #000a 38%, transparent 100%),
-            radial-gradient(ellipse var(--frost-width, 110px) var(--frost-height, 64px) at 0% 100%, #000b, transparent 90%);
+            radial-gradient(ellipse 110px 64px at 100% 0%, #000 4%, #000a 38%, transparent 100%),
+            radial-gradient(ellipse 110px 64px at 0% 100%, #000b, transparent 90%);
         animation: christmas-frost 24s ease-out both;
     }
 
     @media (prefers-reduced-motion: reduce) {
         &::after { animation: none; opacity: 0.87; }
     }
-}
-
-.christmas-effects :is(.btn, .qsbtn, .stat-action, .community-shop-announcement__cta) {
-    --frost-width: 46px;
-    --frost-height: 29px;
 }
 
 @keyframes christmas-frost {
