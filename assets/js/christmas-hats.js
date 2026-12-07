@@ -51,25 +51,26 @@
                     });
                     parent.style.position = 'relative';
                 }
-                const hat = document.createElement('img');
+                // Discourse styles images inside posts, including decorative img elements.
+                const hat = document.createElement('span');
                 hat.className = 'jme-christmas-hat';
-                hat.alt = '';
                 hat.setAttribute('aria-hidden', 'true');
-                hat.decoding = 'async';
-                hat.src = image;
-                hat.style.cssText = 'display:block;position:absolute;pointer-events:none;z-index:2;max-width:none;height:auto';
+                hat.style.cssText = 'position:absolute;pointer-events:none;z-index:2;aspect-ratio:410/285;background:no-repeat center/contain';
+                hat.style.backgroundImage = `url(${JSON.stringify(image)})`;
                 parent.append(hat);
                 hats.set(avatar, { hat, parent });
             }
 
             const { hat } = hats.get(avatar);
             const parentBounds = parent.getBoundingClientRect();
-            const size = Math.min(124, bounds.width * 1.15);
+            const size = Math.min(124, bounds.width * 1.05);
             const x = bounds.left - parentBounds.left - parent.clientLeft + parent.scrollLeft;
             const y = bounds.top - parentBounds.top - parent.clientTop + parent.scrollTop;
+            // The center of the brim in hat1.png is at (270, 240) in the 410px-wide artwork.
+            // Rest it just below the top of the avatar so the tilted brim overlaps the head.
             hat.style.width = `${size}px`;
-            hat.style.left = `${x - size * 0.22}px`;
-            hat.style.top = `${y - size * 0.57}px`;
+            hat.style.left = `${x + bounds.width / 2 - size * (270 / 410)}px`;
+            hat.style.top = `${y + bounds.height * 0.17 - size * (240 / 410)}px`;
             hat.style.filter = `hue-rotate(${avatarHue(avatar, attributes)}turn)`;
         }
 
