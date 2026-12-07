@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta charset="UTF-8">
+  <title>jMonkeyEngine | JMonkeyEngine 3.10.0-stable Released</title>
+  <meta name="viewport" content="width=device-width,minimum-scale=1">
+  <meta name="description" content="jMonkeyEngine is a modern developer friendly game engine written primarily in Java.">
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  
+  <link rel="alternate" type="application/rss+xml" title="jMonkeyEngine News RSS" href="https://jmonkeyengine.org/news/index.xml">
+  
+  <link rel="stylesheet" href="/css/style.css?v=1796672375">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+    
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="JMonkeyEngine 3.10.0-stable Released">
+	<meta name="twitter:description" content="We are pleased to announce another stable release of the engine! The main focus of jMonkeyEngine 3.10 is cross-platform development. We wanted to bring the desktop, Android and iOS backends closer together, with a modern s…">
+
+    <meta property="og:url" content="https://jmonkeyengine.org/news/jmonkeyengine-3-10-0-stable-released/">
+	<meta property="og:site_name" content="jMonkeyEngine">
+	<meta property="og:title" content="JMonkeyEngine 3.10.0-stable Released">
+	<meta property="og:description" content="We are pleased to announce another stable release of the engine! The main focus of jMonkeyEngine 3.10 is cross-platform development. We wanted to bring the desktop, Android and iOS backends closer together, with a modern s…">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="news">
+		<meta property="article:published_time" content="2026-12-04T09:51:36+00:00">
+		<meta property="article:modified_time" content="2026-12-04T09:51:36+00:00">
+
+    
+	<meta itemprop="name" content="JMonkeyEngine 3.10.0-stable Released">
+	<meta itemprop="description" content="We are pleased to announce another stable release of the engine! The main focus of jMonkeyEngine 3.10 is cross-platform development. We wanted to bring the desktop, Android and iOS backends closer together, with a modern s…">
+	<meta itemprop="datePublished" content="2026-12-04T09:51:36+00:00">
+	<meta itemprop="dateModified" content="2026-12-04T09:51:36+00:00">
+	<meta itemprop="wordCount" content="1995">
+  
+
+
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "x6jmsl7kyo");
+  </script>
+
+</head>
+
+<body>
+  
+  
+  <header class="header">
+    <div class="topmenu">
+        <div class="topmenu-left" id="site-menu">
+            <nav aria-label="Primary navigation">
+                <ul>
+                    <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="/showcase"><i class="fas fa-images"></i> Showcase</a></li>
+                    <li><a href="https://hub.jmonkeyengine.org" target="_blank" rel="noopener noreferrer"><i class="fab fa-discourse"></i> Discussions</a></li>
+                    
+                    <li><a href="/library/"><i class="fas fa-puzzle-piece"></i> Library</a></li>
+                    
+                    <li><a href="https://wiki.jmonkeyengine.org" target="_blank" rel="noopener noreferrer"><i class="fas fa-book"></i> Docs</a></li>
+                    
+                    <li><a href="https://shop.jmonkeyengine.org/" target="_blank" rel="noopener noreferrer"><i class="fas fa-bag-shopping"></i> Merch</a></li>
+                    
+                    <li><a href="/contact/"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-social-links" aria-label="Social links">
+                <a href="https://github.com/jMonkeyEngine/jmonkeyengine" target="_blank" title="GitHub" rel="noopener noreferrer"><i class="fab fa-github"></i><span>GitHub</span></a>
+                <a href="https://twitter.com/jmonkeyengine" target="_blank" title="Twitter" rel="noopener noreferrer"><i class="fab fa-twitter"></i><span>Twitter</span></a>
+                <a href="https://youtube.com/c/jmonkeyengine" target="_blank" title="YouTube" rel="noopener noreferrer"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+                <a href="https://discord.gg/Rv8sfVu" target="_blank" title="Discord" rel="noopener noreferrer"><i class="fab fa-discord"></i><span>Discord</span></a>
+            </div>
+        </div>
+        <div class="topmenu-right">
+            <div class="social-links">
+                <a href="https://github.com/jMonkeyEngine/jmonkeyengine" target="_blank" title="GitHub" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+                <a href="https://twitter.com/jmonkeyengine" target="_blank" title="Twitter" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                <a href="https://youtube.com/c/jmonkeyengine" target="_blank" title="YouTube" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                <a href="https://discord.gg/Rv8sfVu" target="_blank" title="Discord" rel="noopener noreferrer"><i class="fab fa-discord"></i></a>
+            </div>
+            <a href="https://github.com/jMonkeyEngine/jmonkeyengine" class="star-repo-btn star-repo-memory" target="_blank" rel="noopener noreferrer"><i class="fas fa-star"></i> Star repo</a>
+            <a href="/donate/" class="donate-btn donate-btn--banana">
+                <span class="donate-btn__label"><i class="fas fa-donate"></i> Donate</span>
+                <span class="donate-btn__banana" aria-hidden="true"><i class="fas fa-heart"></i></span>
+                <span class="donate-btn__banana" aria-hidden="true"><i class="fas fa-heart"></i></span>
+                <span class="donate-btn__banana" aria-hidden="true"><i class="fas fa-heart"></i></span>
+                <span class="donate-btn__banana" aria-hidden="true"><i class="fas fa-heart"></i></span>
+                <span class="donate-btn__banana" aria-hidden="true"><i class="fas fa-heart"></i></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const STAR_REPO_STORAGE_KEY = 'jme-star-repo-highlighted';
+    const button = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('site-menu');
+    const starRepoButtons = Array.from(document.querySelectorAll('.star-repo-memory'));
+    const applyStarRepoState = function (active) {
+        starRepoButtons.forEach(function (starRepoButton) {
+            starRepoButton.classList.toggle('star-repo-memory--active', active);
+            if (starRepoButton.classList.contains('star-repo-btn')) {
+                starRepoButton.classList.toggle('star-repo-btn--active', active);
+            }
+        });
+    };
+    try {
+        if (localStorage.getItem(STAR_REPO_STORAGE_KEY) === '1') {
+            applyStarRepoState(true);
+        }
+    } catch (_) {
+        
+    }
+
+    const setOpen = function (open) {
+        menu.classList.toggle('is-open', open);
+        button.classList.toggle('is-open', open);
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    };
+
+    const clearStarRepoPersistedState = function () {
+        try {
+            localStorage.removeItem(STAR_REPO_STORAGE_KEY);
+        } catch (_) {
+            
+        }
+        applyStarRepoState(false);
+    };
+
+    if (starRepoButtons.length) {
+        starRepoButtons.forEach(function (starRepoButton) {
+            starRepoButton.addEventListener('click', function () {
+                try {
+                    localStorage.setItem(STAR_REPO_STORAGE_KEY, '1');
+                } catch (_) {
+                    
+                }
+                applyStarRepoState(true);
+            });
+            starRepoButton.addEventListener('pointerdown', function (event) {
+                if (event && (event.button === 2 || event.which === 3)) {
+                    event.preventDefault();
+                    clearStarRepoPersistedState();
+                }
+            });
+            starRepoButton.addEventListener('contextmenu', function (event) {
+                event.preventDefault();
+                clearStarRepoPersistedState();
+            });
+        });
+    }
+
+    if (!button || !menu) {
+        return;
+    }
+
+    button.addEventListener('click', function (event) {
+        event.stopPropagation();
+        setOpen(!menu.classList.contains('is-open'));
+    });
+    menu.addEventListener('click', function (event) {
+        if (event.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('click', function (event) {
+        if (!menu.contains(event.target) && !button.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') setOpen(false);
+    });
+});
+</script>
+
+  <main>
+    
+<section class="page-hero page-hero--news">
+  <div class="page-hero__bg" aria-hidden="true"></div>
+  <div class="page-hero__inner">
+    <div class="page-hero__copy">
+      <div class="page-hero__eyebrow"><i class="fa-solid fa-bullhorn"></i><span>News</span></div>
+      <h1>JMonkeyEngine 3.10.0-stable Released</h1>
+      <p>Latest news from the jMonkeyEngine project.</p>
+    </div>
+
+    
+    <div class="page-hero__panel">
+      
+      <span class="page-hero__metric"><strong>2026/12/04</strong><small>date</small></span>
+      <span class="page-hero__metric page-hero__metric--source"><strong><a href="https://opencollective.com/jmonkeyengine/updates/jmonkeyengine-3-10-0-stable-released" target="_blank" rel="noopener noreferrer">OpenCollective</a></strong>
+        <small>source</small></span>
+      
+    </div>
+    
+  </div>
+</section>
+
+
+<section class="page-content">
+    <div class="section-container">
+        <article class="content-article">
+            <header class="article-header">
+                
+                <h1>JMonkeyEngine 3.10.0-stable Released</h1>
+                
+            </header>
+            <div class="article-body">
+                <div>We are pleased to announce another stable release of the engine!<br /> </div><div>The main focus of <strong>jMonkeyEngine 3.10</strong> is cross-platform development. We wanted to bring the desktop, Android and iOS backends closer together, with a modern <strong>OpenGL ES 3 baseline</strong> and a more consistent set of rendering and input capabilities. The goal is simple: make it easier to develop a game once and run it across different devices, without having to solve the same platform-specific problems over and over again.</div><div>This release also includes substantial work on lighting, asset loading, performance and native memory management. It was built by the core team and contributors across the community. Thanks to all <strong>30 contributors</strong> who helped make it happen:</div><div><a href="https://github.com/8Keep">@8Keep</a>, <a href="https://github.com/adrian-andrzjewski">@adrian-andrzjewski</a>, <a href="https://github.com/aegroto">@aegroto</a>, <a href="https://github.com/AfonsoDGBatista">@AfonsoDGBatista</a>, <a href="https://github.com/capdevon">@capdevon</a>, <a href="https://github.com/codex128">@codex128</a>, <a href="https://github.com/DieterDePaepe">@DieterDePaepe</a>, <a href="https://github.com/fba-rio">@fba-rio</a>, <a href="https://github.com/franco200802">@franco200802</a>, <a href="https://github.com/hayden9329">@hayden9329</a>, <a href="https://github.com/ittaigolde">@ittaigolde</a>, <a href="https://github.com/Ivan1pl">@Ivan1pl</a>, <a href="https://github.com/javagl">@javagl</a>, <a href="https://github.com/jeannekamikaze">@jeannekamikaze (3gg)</a>, <a href="https://github.com/JNightRider">@JNightRider</a>, <a href="https://github.com/joliver82">@joliver82</a>, <a href="https://github.com/Lay-quq">@Lay-quq</a>, <a href="https://github.com/mondogo24">@mondogo24</a>, <a href="https://github.com/neph1">@neph1</a>, <a href="https://github.com/parysto">@parysto</a>, <a href="https://github.com/riccardobl">@riccardobl</a>, <a href="https://github.com/richardTingle">@richardTingle</a>, <a href="https://github.com/ScottPeterJohnson">@ScottPeterJohnson</a>, <a href="https://github.com/stephengold">@stephengold</a>, <a href="https://github.com/terranprog">@terranprog (andreas)</a>, <a href="https://github.com/theMinka">@theMinka</a>, <a href="https://github.com/thkluge">@thkluge</a>, <a href="https://github.com/yaRnMcDonuts">@yaRnMcDonuts</a>, <a href="https://github.com/zzuegg">@zzuegg</a>, <a href="https://github.com/NwosuTy">@NwosuTy</a>.<br /><br /></div><h3>SDL3 replaces GLFW</h3><div><br /></div><div>We replaced GLFW with <strong>SDL3</strong> for desktop windows and input. SDL3 provides a broader, more mature set of APIs and more reliable handling of windows, input and controllers across operating systems.</div><div>Controller support is a major improvement: SDL3 automatically recognizes and maps a large range of gamepads to a standard <strong>Xbox-style layout</strong>. In most cases, games no longer need controller-specific code <strong>or manual button remapping</strong>. Mappings can still be customized for unusual devices. We've also added controller vibration and a shared haptics API.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2585">SDL3 backend</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2579">Gamepad mappings</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2790">Haptics</a><br /><br /></div><h3>One OpenGL ES 3 target across platforms</h3><div><br /></div><div><strong>Before jME 3.10</strong>, testing and shipping a game on multiple platforms was a lot of work. Desktop OpenGL capabilities vary across OSes, versions and drivers; some platforms have deprecated OpenGL entirely. Even when the same API is available, driver-specific differences can cause bugs that only show up on certain machines. Developers often spend a lot of time reproducing and fixing those differences.</div><div>To reduce that burden, we integrated <a href="https://github.com/google/angle"><strong>Google ANGLE</strong></a>, an open-source project that exposes a consistent <strong>OpenGL ES 3</strong> interface and translates it to modern graphics APIs such as <strong>Vulkan, Direct3D and Metal</strong>, depending on the platform. Along with the updated Android and iOS backends, this gives us a common GLES3 rendering baseline across devices.</div><div>You can now build and test your game against the same core GLES3 capabilities across supported platforms, instead of relying on whichever desktop OpenGL version or extensions happen to be available. This cannot eliminate every driver-specific issue, but it should make cross-platform development and testing much more predictable.</div><div><strong>Native desktop OpenGL remains available</strong> for applications that need it.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2585">SDL3 and ANGLE integration</a></div><div><br /></div><h3>Better Wayland support on Linux</h3><div><br /></div><div>We've significantly improved <strong>native Wayland support</strong>, which is now the default when running in a Wayland session. It provides better integration with modern Linux desktops and should generally offer a smoother native experience.</div><div>Applications that need X11-specific behavior can still select it with <strong>AppSettings.setX11PlatformPreferred(true)</strong>. We've also fixed problems with EGL platform selection and window startup, making both choices more reliable.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2848">Wayland detection</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/3053">EGL platform fix</a><br /><br /></div><h3>GraalVM Native Image support</h3><div><br /></div><div>We've added the <strong>org.jmonkeyengine.nativeimage Gradle plugin</strong> to simplify compiling jME applications into native executables with GraalVM. It automatically discovers and generates much of the reflection and resource metadata required by jME, including common extension points such as asset loaders, controls and Savable classes.</div><div>This removes a lot of manual Native Image configuration. Applications can add metadata for their own dynamic code through the jmeNativeImage Gradle configuration or @PreserveReflection annotation when needed.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2740">GraalVM integration</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/blob/master/jme3-nativeimage-plugin/README.md">Plugin documentation</a><br /><br /></div><h3>Rebuilt iOS backend</h3><div><br /></div><div>The iOS backend has been rebuilt around <strong>GraalVM, SDL3 and ANGLE over Metal</strong>. It compiles Java applications into native iOS executables and provides a modern OpenGL ES 3 context on top of Apple's Metal API, without depending on the deprecated native OpenGL ES stack.</div><div>The new backend also handles iOS-specific application startup and lifecycle, input, controllers, audio and bundled assets. A launcher and example workflow are included for running apps on iOS devices and simulators.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2775">iOS backend</a><br /><br /></div><h3>Faster and more reliable LWJGL3 AWT Canvas</h3><div><br /></div><div>We've also improved <strong>LwjglCanvas</strong> for people embedding jME in <strong>AWT/Swing editors and desktop applications</strong>. Rendering is faster, and removing or reattaching a canvas is more reliable. The updated LWJGLX-AWT integration also improves compatibility on Windows and Linux, including Wayland sessions through XWayland. The canvas still uses desktop OpenGL rather than ANGLE.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2669">Canvas improvements</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2748">Lifecycle fixes</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2980">LWJGLX-AWT update</a><br /><br /></div><h3>Improved Android support</h3><div><br /></div><div>Android has received an updated <strong>GLES3 rendering path</strong> and better integration with regular Android applications, including a fragment-based host. We've also added physical mouse support, including relative input on supported Android versions, and improved touch handling.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2727">Android backend</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2597">Mouse input</a><br /><br /></div><h3>On-screen gamepad</h3><div><br /></div><div><strong>A game built for a controller can now work on a phone without a separate touch-control implementation.</strong> Your game keeps its normal joystick and button bindings; on mobile, jME can automatically show matching on-screen controls and send their input through those same bindings.</div><div>By default, the virtual gamepad appears when the game has controller bindings and <strong>no physical controller is connected</strong>. The dynamic layout only shows controls the game actually uses, while a full Xbox-style layout and custom layouts are also available. For most controller-based games, this means <strong>no extra input code or remapping for touch devices</strong>.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2803">Virtual gamepad</a><br /><br /></div><h3>HiDPI and supersampling</h3><div><br /></div><div>We've reworked display scaling so <strong>logical application coordinates are separate from physical framebuffer pixels</strong>. Once DPI-aware scaling is enabled, jME handles the resolution difference: applications can keep using logical dimensions for UI, cameras and input while the engine renders at the appropriate physical resolution.</div><div>The same system supports configurable <strong>supersampling</strong>, rendering above the display's resolution for a sharper image. Scaling is opt-in for compatibility, and supersampling has a GPU cost.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2801">HiDPI and supersampling</a><br /><br /></div><h3>Lighting closer to Blender</h3><div><br /></div><div>We've fixed a number of lighting bugs and significantly reworked <strong>PBR point and spot lights</strong>, their attenuation, and glTF light import to match Blender's lighting model more closely. The aim is simple: scenes imported from Blender should look much closer to the original, instead of requiring developers to manually readjust their lights after import.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2549">Blender lighting parity</a><br /><br /></div><h3>Global lights across the scene graph</h3><div><br /></div><div>jME has traditionally limited lights to the node they're attached to and its children. That's useful for <strong>rendering performance</strong>, but it can make lighting complex scenes frustrating: a light in one branch of the scene graph doesn't affect objects in another branch, even when that's what you expect visually.</div><div>In 3.10, <strong>any light can be marked as global</strong>, so it affects the entire scene tree regardless of where it is attached. Local lighting still works as before and remains the default. The <strong>glTF importer now makes imported lights global automatically</strong>, matching the more intuitive behavior artists expect from Blender and similar tools.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2548">Global lights</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2997">Scene graph consistency fixes</a><br /><br /></div><h3>Faster IBL baking and environment probes</h3><div><br /></div><div>We have reworked the <strong>IBL baker</strong> to make environment-probe generation faster and more reliable, especially on mobile. Spherical harmonics are now calculated in <strong>one GPU pass</strong> instead of the previous multi-pass approach, also avoiding rendering issues with ANGLE on iOS.</div><div>A new <strong>Hammersley-based fast mode</strong> reduces the amount of sampling work at the cost of some precision. It is selected automatically on Android and iOS, while desktop keeps the full-quality mode by default. The baker also <strong>reuses textures and framebuffers across rebakes</strong>, reducing repeated GPU resource creation when probes need to be updated. Both modes can be selected explicitly.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2779">IBL baker improvements</a><br /><br /></div><h3>Faster single-pass lighting</h3><div><br /></div><div><strong>Single-pass lighting is now the default</strong>, and light batches <strong>grow automatically</strong> as a scene needs more lights, up to the hardware-supported limit. That reduces the number of rendering passes for multi-light scenes without requiring developers to tune batch sizes manually. The batch size grows in steps to avoid unnecessary shader recompilation.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2649">Automatic light batches</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2652">Single-pass default</a><br /><br /></div><h3>Better directional shadows with SDSM</h3><div><br /></div><div>We've added <strong>Sample-Distribution Shadow Mapping (SDSM)</strong>, which fits directional shadow cascades to the visible scene so shadow-map resolution is used more effectively. This can improve shadow detail without simply increasing shadow texture sizes. SDSM currently requires <strong>native desktop OpenGL 4.3+</strong>; it isn't supported by the default GLES3 renderer.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/commit/fa4cae62214b2d6e52545d222a5fa857a51a7864">SDSM</a><br /><br /></div><h3>MSAA on GLES3</h3><div><br /></div><div>We've improved <strong>multisample anti-aliasing (MSAA)</strong> on the desktop ANGLE and mobile GLES3 presentation paths. The engine can resolve multisampled renderbuffers even when multisample textures aren't available, bringing smoother edges to more devices. This covers the engine-managed presentation path, not every custom post-processing configuration.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/3031">MSAA resolve</a><br /><br /></div><h3>Draco-compressed glTF meshes</h3><div><br /></div><div>The glTF importer now supports <strong>KHR_draco_mesh_compression</strong>. Draco-compressed meshes can be loaded directly, reducing the size of models in downloads and packaged games without requiring separate uncompressed copies.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2591">Draco support</a><br /><br /></div><h3>WebP textures</h3><div><br /></div><div>We've added a <strong>pure-Java WebP decoder</strong>, based on a Java port of the image-webp decoder, so WebP textures work across supported platforms <strong>without an additional native image-decoding dependency</strong>. The glTF importer also supports <strong>EXT_texture_webp</strong>, making it easier to ship smaller texture assets and models.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2722">WebP loader and glTF extension</a><br /><br /></div><h3>Java-based image loading</h3><div><br /></div><div>Common image formats now use <strong>a pure-Java port of stb_image</strong> by default. This provides a more consistent decoder across desktop and mobile, without depending on AWT image loading or separate native image decoders for these formats. It also improves support for image formats used by rendering pipelines, including higher-precision images.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2718">stb image loader</a><br /><br /></div><h3>Custom glTF material factories</h3><div><br /></div><div>The glTF importer now supports <strong>custom material factories</strong>. You can keep using jME's glTF loading pipeline while choosing how imported materials are created, including mapping them to your own shaders or material definitions. This is especially useful for custom or stylized renderers.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/commit/64ffd1375b5899448366c05a6653110faff9d7bc">Material factories</a><br /><br /></div><h3>Safer native library loading</h3><div><br /></div><div>Native libraries need to be unpacked and loaded safely at runtime. We've <strong>hardened native library extraction</strong> by using isolated private directories instead of predictable shared locations, checking filesystem paths and permissions, and reducing the risk of other processes interfering with the extracted libraries.</div><div>Loading is also more resilient when the usual temporary directory is unavailable or mounted with restrictions, thanks to safer fallback locations.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2971">Hardened native extraction</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/3012">Further extraction improvements</a><br /><br /></div><h3>SaferAlloc: hardened native memory and smarter cleanup</h3><div><br /></div><div>Java applications that use native libraries face <strong>two separate memory problems</strong>. First, bugs in native code can cause memory corruption and create security risks; an engine with many native dependencies has more potential exposure to those bugs. Second, the JVM doesn't fully account for memory held in native buffers, so garbage collection may happen too late even when native memory usage is already high.</div><div>We introduced the optional <strong>SaferAlloc</strong> module to address both. On Windows, Linux and macOS it uses <strong>hardened mimalloc</strong> to make native heap corruption more difficult to exploit; on Android and iOS it uses the platforms' existing hardened allocators. It also tracks native memory pressure, uses an adaptive memory budget and can request garbage collection when native allocations grow too large.</div><div>Add <strong>jme3-saferallocator</strong> to enable it. jME will pick it up automatically on supported backends, including LWJGL's allocator on desktop, with no special setup for typical games.</div><div><a href="https://github.com/NostrGameEngine/saferalloc">SaferAlloc project</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2639">Integration</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2835">Allocator improvements</a><br /><br /></div><h3>Native buffer cleanup across platforms</h3><div><br /></div><div>We've also improved the standard native buffer allocators, including <strong>automatic cleanup on Android and iOS</strong> and thread-safe bookkeeping for LWJGL. These improvements apply even when the optional SaferAlloc module isn't installed.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2835">Memory allocator overhaul</a><br /><br /></div><h3>More tools and improvements</h3><div><br /></div><div><strong>VectorEffects</strong> makes it easier to animate colors and vector values with easing, sequences and procedural variation; <strong>FastNoiseLite</strong> adds reusable procedural noise; and <strong>HSV controls</strong> allow color adjustments in PBR and Unshaded materials without editing textures. We've also added a choice between <strong>borderless and exclusive fullscreen</strong>, improved bitmap-text updates, and made GPU profiling more reliable with a way to detect invalid GPU timing results. Other additions include <strong>Windows ARM64 LWJGL natives</strong>, an optional <strong>full-screen triangle</strong> for post-processing, Camera.screenPointToRay() for picking, and try-with-resources support for TempVars.</div><div><a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2577">VectorEffects / FastNoiseLite</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/commit/6ecdc3c85dd1f401e0fa96809d880764acf87ef9">HSV materials</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2814">Fullscreen</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/3044">GPU timing validity</a> · <a href="https://github.com/jMonkeyEngine/jmonkeyengine/pull/2882">Windows ARM64 natives</a><br /><br /></div><h3>Before upgrading</h3><div><br /></div><div><strong>Java 11 is now the minimum runtime.</strong> The desktop backend has moved from GLFW to SDL3, and the old OpenVR, OpenCL and Java applet integrations have been removed. Projects with custom rendering integrations should also review the new display-scaling and lighting behavior.</div><div>There are also many bug fixes, performance improvements and dependency updates. See the <a href="https://github.com/jMonkeyEngine/jmonkeyengine/compare/v3.9.0-stable...v3.10">complete list of changes since 3.9</a>. If you run into trouble upgrading, let us know on the <a href="https://opencollective.com/redirect?url=https%3A%2F%2Fhub.jmonkeyengine.org%2F">jMonkeyEngine forum</a>. </div>
+
+            </div>
+            
+        </article>
+    </div>
+</section>
+
+
+
+
+  </main>
+  <footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <img src="/images/jme-logo.webp" alt="jMonkeyEngine">
+            <p>The modern game engine for Java developers. Open source, BSD-3 licensed, since 2004.</p>
+            <div class="footer-social footer-social--brand">
+                <a href="https://github.com/jMonkeyEngine/jmonkeyengine" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+                <a href="https://twitter.com/jmonkeyengine" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                <a href="https://youtube.com/c/jmonkeyengine" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                <a href="https://hub.jmonkeyengine.org" target="_blank" rel="noopener noreferrer"><i class="fas fa-comments"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Engine</h4>
+            <ul>
+                <li><a href="/start/">Get Started</a></li>
+                <li><a href="https://wiki.jmonkeyengine.org" target="_blank" rel="noopener noreferrer">Documentation</a></li>
+                <li><a href="https://github.com/jMonkeyEngine/jmonkeyengine" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Community</h4>
+            <ul>
+                <li><a href="https://hub.jmonkeyengine.org">Forum</a></li>
+                <li><a href="https://discord.gg/jmonkeyengine" target="_blank" rel="noopener noreferrer">Discord</a></li>
+                <li><a href="https://wiki.jmonkeyengine.org" target="_blank" rel="noopener noreferrer">Wiki</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contribute</h4>
+            <ul>
+                <li><a href="/license/">License (BSD-3)</a></li>
+                <li><a href="https://github.com/jMonkeyEngine/jmonkeyengine/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a></li>
+                <li><a href="/donate/">Donate</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2004–2026 jMonkeyEngine. Released under BSD 3-Clause License.</p>
+        <p class="footer-credit">Made with ☕ and Java by the community</p>
+    </div>
+</footer>
+
+  <script type="module">
+  function runChristmasSeason(mode, loadEffects) {
+    const automatic = mode === 'auto';
+    let unload;
+    let loading = false;
+    let stopped = false;
+    let timer;
+
+    function inSeason(date) {
+        return date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() <= 6);
+    }
+
+    async function update() {
+        const now = new Date();
+        const active = !automatic || inSeason(now);
+        if (automatic) {
+            clearTimeout(timer);
+            const year = now.getFullYear();
+            const change = active
+                ? new Date(year + Number(now.getMonth() === 11), 0, 7)
+                : new Date(year, 11, 1);
+            // Recheck long intervals without exceeding the browser's timer limit.
+            timer = setTimeout(update, Math.min(86_400_000, change - now));
+        }
+        if (!active) {
+            unload?.();
+            unload = undefined;
+            return;
+        }
+        if (unload || loading) return;
+
+        loading = true;
+        try {
+            const mount = await loadEffects();
+            if (!stopped && (!automatic || inSeason(new Date()))) unload = mount();
+        } catch (error) {
+            console.error('Christmas effects could not be loaded', error);
+        } finally {
+            loading = false;
+        }
+    }
+
+    function checkVisibility() {
+        if (!document.hidden) update();
+    }
+
+    if (automatic) document.addEventListener('visibilitychange', checkVisibility);
+    update();
+    return () => {
+        stopped = true;
+        clearTimeout(timer);
+        document.removeEventListener('visibilitychange', checkVisibility);
+        unload?.();
+    };
+}
+
+  runChristmasSeason("auto", async () => {
+    const { mountChristmasEffects } = await import("/js/christmas.c6ce681e1fb6ca791ab1276788ffcb83ee06ce9a2fd6542367896de63cab132a.js");
+    return () => mountChristmasEffects("/css/christmas.72c3cbad384246e889589071c5c6edc33eabf68938a8be3924a9a47c51f625c5.css", "/js/christmas/hats/hat1.74efcb741c7ed1dde5bbe4f5408506c9b7e6c4a11a3c6d1d84451bb8fbd287db.png");
+  });
+</script>
+
+  <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=7dff2945-0147-4e61-a0af-8440774fcc7d" />
+</body>
+
+</html>
